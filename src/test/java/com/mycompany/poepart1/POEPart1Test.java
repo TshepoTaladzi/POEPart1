@@ -30,13 +30,13 @@ class POEPart1Test {
         System.setIn(originalIn);
     }
 
-    // Helper method to simulate console input
+    // A helper method to simulate user
     private void provideInput(String data) {
         InputStream testInput = new ByteArrayInputStream(data.getBytes());
         System.setIn(testInput);
     }
 
-    // ====================== FIRST & LAST NAMES ======================
+    //  FIRST & LAST NAMES
 
     @Test
     @DisplayName("Should accept valid first and last names and capitalize them")
@@ -74,7 +74,7 @@ class POEPart1Test {
         assertTrue(outputStream.toString().contains("can only contain letters"));
     }
 
-    // ====================== PASSWORD ======================
+    // PASSWORD 
 
     @Test
     @DisplayName("Should accept strong valid password")
@@ -99,10 +99,10 @@ class POEPart1Test {
         assertTrue(outputStream.toString().contains("at least 8 characters"));
     }
 
-    // ====================== SOUTH AFRICAN PHONE ======================
+    //  SOUTH AFRICAN PHONE NUMBER
 
-    @Test
-    @DisplayName("Should accept valid South African phone number starting with +27")
+ @Test
+    @DisplayName("Should accept valid South African phone number")
     void testValidSouthAfricanPhone() {
         provideInput("+27831234567\n");
 
@@ -126,9 +126,9 @@ class POEPart1Test {
     }
 
     @Test
-    @DisplayName("Should reject phone number with non-digits after +27")
+    @DisplayName("Should reject phone with non-digits after +27")
     void testPhoneWithNonDigitsRejected() {
-        provideInput("+27abc12345\n+27831234567\n");
+        provideInput("+27abc1234\n+27831234567\n");
 
         Scanner scanner = new Scanner(System.in);
         String phone = POEPart1.getValidSouthAfricanPhone(scanner);
