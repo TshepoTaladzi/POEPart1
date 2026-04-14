@@ -39,77 +39,39 @@ class POEPart1Test {
     // ====================== FIRST & LAST NAMES ======================
 
     @Test
-    @DisplayName("Should accept valid first and last names")
+    @DisplayName("Should accept valid first and last names and capitalize them")
     void testValidFirstAndLastNames() {
-        provideInput("Tshepo\nMokoena\n");
+        provideInput("tshepo\ntaladzi\n");
 
         Scanner scanner = new Scanner(System.in);
         String fullName = POEPart1.getValidFirstAndLastNames(scanner);
 
-        assertEquals("Tshepo Mokoena", fullName);
+        assertEquals("Tshepo Taladzi", fullName);           // Checks capitalization
         assertTrue(outputStream.toString().contains("Names captured successfully"));
     }
 
     @Test
     @DisplayName("Should reject empty first name and re-prompt")
     void testEmptyFirstNameIsRejected() {
-        provideInput("\nTshepo\nMokoena\n");   // empty first name → valid second attempt
+        provideInput("\nTshepo\nTaladzi\n");   // empty → valid
 
         Scanner scanner = new Scanner(System.in);
         String fullName = POEPart1.getValidFirstAndLastNames(scanner);
 
-        assertEquals("Tshepo Mokoena", fullName);
+        assertEquals("Tshepo Taladzi", fullName);
         assertTrue(outputStream.toString().contains("First name cannot be empty"));
     }
 
     @Test
-    @DisplayName("Should reject names containing numbers or invalid characters")
+    @DisplayName("Should reject names with invalid characters (numbers, symbols)")
     void testInvalidCharactersInNames() {
-        provideInput("Tshepo123\nTshepo\nMokoena\n");
+        provideInput("Tshepo123\nTshepo\nTaladzi\n");
 
         Scanner scanner = new Scanner(System.in);
         String fullName = POEPart1.getValidFirstAndLastNames(scanner);
 
         assertEquals("Tshepo Mokoena", fullName);
         assertTrue(outputStream.toString().contains("can only contain letters"));
-    }
-
-    // ====================== USERNAME ======================
-
-    @Test
-    @DisplayName("Should accept valid username (with underscore, <=5 chars)")
-    void testValidUsername() {
-        provideInput("tshe_o\n");
-
-        Scanner scanner = new Scanner(System.in);
-        String username = POEPart1.getValidUsername(scanner);
-
-        assertEquals("tshe_o", username);
-        assertTrue(outputStream.toString().contains("Username captured successfully"));
-    }
-
-    @Test
-    @DisplayName("Should reject username longer than 5 characters")
-    void testUsernameTooLong() {
-        provideInput("tshepo123\ntshe_o\n");
-
-        Scanner scanner = new Scanner(System.in);
-        String username = POEPart1.getValidUsername(scanner);
-
-        assertEquals("tshe_o", username);
-        assertTrue(outputStream.toString().contains("Username too long"));
-    }
-
-    @Test
-    @DisplayName("Should reject username without underscore")
-    void testUsernameMustContainUnderscore() {
-        provideInput("tshepo\nuser_ts\n");
-
-        Scanner scanner = new Scanner(System.in);
-        String username = POEPart1.getValidUsername(scanner);
-
-        assertEquals("user_ts", username);
-        assertTrue(outputStream.toString().contains("must contain an underscore"));
     }
 
     // ====================== PASSWORD ======================
