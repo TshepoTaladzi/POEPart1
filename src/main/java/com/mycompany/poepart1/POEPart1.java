@@ -61,46 +61,30 @@ public class POEPart1 {
         
         scanner.close();
     }
-     static String getValidFirstAndLastNames(Scanner sc) {
-        String firstName;
-        String lastName;
-        
-        // Get First Name
+   static String getValidFirstAndLastNames(Scanner sc) {
+        String firstName = getValidName(sc, "first");
+        String lastName = getValidName(sc, "last");
+
+        String fullName = capitalize(firstName) + " " + capitalize(lastName);
+        System.out.println(" Names captured successfully: " + fullName);
+        return fullName;
+    }
+
+    private static String getValidName(Scanner sc, String type) {
         while (true) {
-            System.out.print("Enter your first name: ");
-            firstName = sc.nextLine().trim();
-            
-            if (firstName.isEmpty()) {
-                System.out.println("→ First name cannot be empty");
+            System.out.print("Enter your " + type + " name: ");
+            String name = sc.nextLine().trim();
+
+            if (name.isEmpty()) {
+                System.out.println("→ " + type + " name cannot be empty");
                 continue;
             }
-            if (!firstName.matches("[a-zA-Z\\s'-]+")) {
-                System.out.println("→ First name can only contain letters, spaces, hyphens or apostrophes");
+            if (!name.matches("[a-zA-Z\\s'-]+")) {
+                System.out.println("→ " + type + " name can only contain letters, spaces, hyphens or apostrophes");
                 continue;
             }
-            break;
+            return name;
         }
-        
-        // Get Last Name
-        while (true) {
-            System.out.print("Enter your last name: ");
-            lastName = sc.nextLine().trim();
-            
-            if (lastName.isEmpty()) {
-                System.out.println("→ Last name cannot be empty");
-                continue;
-            }
-            if (!lastName.matches("[a-zA-Z\\s'-]+")) {
-                System.out.println("→ Last name can only contain letters, spaces, hyphens or apostrophes");
-                continue;
-            }
-            break;
-        }
-        
-        String fullName = firstName + " " + lastName;
-        System.out.println("Names captured successfully: " + fullName);
-        
-        return fullName;   // Return full name for welcome message
     }
     
     static String getValidUsername(Scanner sc) {
@@ -190,7 +174,10 @@ public class POEPart1 {
             return input;
         }
     }
-
+        private static String capitalize(String str) {
+        if (str == null || str.isEmpty()) return str;
+        return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
+    }
 }
     
        
