@@ -61,7 +61,7 @@ public class POEPart1 {
         
         scanner.close();
     }
-     private static String getValidFirstAndLastNames(Scanner sc) {
+     static String getValidFirstAndLastNames(Scanner sc) {
         String firstName;
         String lastName;
         
@@ -103,7 +103,7 @@ public class POEPart1 {
         return fullName;   // Return full name for welcome message
     }
     
-    private static String getValidUsername(Scanner sc) {
+    static String getValidUsername(Scanner sc) {
         String input;
         while (true) {
             System.out.print("Enter username (max 5 chars, must contain underscore): ");
@@ -129,10 +129,10 @@ public class POEPart1 {
     }
     
     
-    private static String getValidPassword(Scanner sc) {
+   static String getValidPassword(Scanner sc) {
         String input;
         while (true) {
-            System.out.print("Enter password (Must contain 8 chars, at least one uppercase letter, at least one special character: ");
+            System.out.print("Enter password (min 8 chars, 1 uppercase, 1 digit, 1 special char): ");
             input = sc.nextLine().trim();
             
             if (input.length() < 8) {
@@ -191,6 +191,6 @@ public class POEPart1 {
         }
     }
 
+}
     
        
-}
