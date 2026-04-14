@@ -12,7 +12,7 @@ import java.util.Scanner;
 public class POEPart1 {
 
    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);//Creating object of type Scanner
+        Scanner scanner = new Scanner(System.in);
         
         System.out.print("Simple Registration & Login");
         System.out.print("Registration phase\n");
@@ -48,7 +48,7 @@ public class POEPart1 {
                 loginPhone.equals(phone)) {
                 
                 loggedIn = true;
-                System.out.println("\nLOGIN SUCCESSFUL! Welcome " + names + ", its great to see you again");
+                System.out.println("\nLogin Successful! Welcome " + names + ", its great to see you again");
             } else {
                 attempts--;
                 System.out.println("Username or password incorrect, please try again. " + attempts + " attempts remaining.\n");
@@ -174,6 +174,7 @@ public class POEPart1 {
             return input;
         }
     }
+    // Capitalizing First and Last names
         private static String capitalize(String str) {
         if (str == null || str.isEmpty()) return str;
         return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
